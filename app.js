@@ -1,0 +1,17 @@
+const express = require('express');
+const connectDB = require('./src/config/db');
+const authRoutes = require('./src/routes/authRoutes');
+const bookingRoutes = require('./src/routes/bookingRoutes');
+const tourRoutes = require('./src/routes/tourRoutes');
+const agentRoutes = require('./src/routes/agentRoutes');
+require('dotenv').config();
+const cors = require('cors');
+const app = express();
+app.use(express.json());
+app.use(cors());
+connectDB();
+app.use('/api/auth', authRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/tour', tourRoutes);
+app.use('/api/agent', agentRoutes);
+app.listen(process.env.PORT, () => console.log(`Server running on ${process.env.PORT}`));
